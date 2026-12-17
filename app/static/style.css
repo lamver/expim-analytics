@@ -230,3 +230,5 @@ main { max-width: 1280px; margin: 0 auto; padding: 20px max(3vw, 16px) 48px; dis
 
 a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
 a.btn:hover { background: var(--hover); }
+
+.wf-v small { display: block; font-size: 11px; font-weight: 500; color: var(--mute); }

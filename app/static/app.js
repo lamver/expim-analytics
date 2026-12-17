@@ -223,16 +223,20 @@ function renderWaterfall() {
   const per = (v) => (v / k.revenue) * 100;
   const steps = [["cogs", k.cogs], ...EXP.map((x) => [x, e[x]])].filter(([, v]) => v > 0);
   const abs = { revenue: k.revenue, profit: k.profit, cogs: k.cogs, ...e };
+  const short = (v) => `${nfc.format(v)} ₽`;   // «543,2 млн ₽», «1,8 тыс. ₽»
   let left = 100;
-  const row = (key, label, bar, val, cls = "") => `<div class="wf-r ${cls}" data-k="${key}" title="${rubExact(abs[key])}">
-    <div class="wf-l">${label}</div><div class="wf-track">${bar}</div><div class="wf-v">${val}</div></div>`;
-  const rows = [row("revenue", "Выручка", `<div class="wf-bar rev" style="left:0;width:100%"></div>`, "100")];
+  const row = (key, label, bar, pct, sign, cls = "") => `<div class="wf-r ${cls}" data-k="${key}"
+      title="${label}: ${rubExact(abs[key])} — ${nf1.format(Math.abs(per(abs[key])))} % выручки">
+    <div class="wf-l">${label}</div><div class="wf-track">${bar}</div>
+    <div class="wf-v">${sign}${nf1.format(pct)} %<small>${sign}${short(Math.abs(abs[key]))}</small></div></div>`;
+  const rows = [row("revenue", "Выручка", `<div class="wf-bar rev" style="left:0;width:100%"></div>`, 100, "")];
   for (const [key, v] of steps) {
     const p = per(v); left -= p;
-    rows.push(row(key, KIND[key], `<div class="wf-bar" style="left:${Math.max(0, left)}%;width:${p}%"></div>`, `−${nf1.format(p)}`));
+    rows.push(row(key, KIND[key], `<div class="wf-bar" style="left:${Math.max(0, left)}%;width:${p}%"></div>`, p, "−"));
   }
   const pp = per(k.profit);
-  rows.push(row("profit", "Маржа", `<div class="wf-bar ${pp < 0 ? "loss" : "pro"}" style="left:0;width:${Math.abs(pp)}%;top:11px"></div>`, nf1.format(pp), "total"));
+  rows.push(row("profit", "Маржа", `<div class="wf-bar ${pp < 0 ? "loss" : "pro"}" style="left:0;width:${Math.abs(pp)}%;top:11px"></div>`,
+    Math.abs(pp), pp < 0 ? "−" : "", "total"));
   $("#waterfall").innerHTML = `<div class="wf">${rows.join("")}</div>`;
   $$("#waterfall .wf-r").forEach((r) => (r.onclick = () => openSales({ title: r.querySelector(".wf-l").textContent, sort: r.dataset.k })));
 }
