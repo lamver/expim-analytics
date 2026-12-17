@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXPIM аналитика</title>
+<script>{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=16">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">E</span>EXPIM <small>Аналитика</small></div>
+  <div class="period">
+    <div class="seg" id="presets">
+      <button type="button" id="p-7" data-preset="7">7 дней</button>
+      <button type="button" id="p-30" data-preset="30">30 дней</button>
+      <button type="button" id="p-q" data-preset="q" title="Текущий календарный квартал">Квартал</button>
+      <button type="button" id="p-all" data-preset="all">Всё время</button>
+    </div>
+    <div class="range"><input type="date" id="dfrom" aria-label="Начало периода"><span>—</span><input type="date" id="dto" aria-label="Конец периода"></div>
+  </div>
+  <div class="actions">
+    <div class="seg" id="dataset" title="Набор данных">
+      <button type="button" id="ds-task" data-ds="task" title="Ровно данные тестового задания">Задание</button>
+      <button type="button" id="ds-demo" data-ds="demo" title="24 товара, с 01.07, выручка в миллиардах">Демо</button>
+    </div>
+    <a class="btn" id="api-docs" href="/docs" target="_blank" rel="noopener" title="Документация API: Swagger UI (OpenAPI)">API</a>
+    <button class="btn icon" id="reset" type="button" aria-label="Пересоздать данные" title="Пересоздать текущий набор данных">↺</button>
+    <button class="btn icon" id="theme" type="button" aria-label="Сменить тему" title="Сменить тему"></button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Ключевые показатели"></section>
+
+  <section class="row">
+    <div class="card grow">
+      <div class="card-h"><h2>Динамика</h2>
+        <div class="seg" id="chart-mode" role="group" aria-label="Разрез графика">
+          <button type="button" data-m="total" class="on">Итого</button><button type="button" data-m="mp">По площадкам</button>
+        </div>
+      </div>
+      <svg id="chart" role="img" aria-label="Выручка и маржа по периодам"></svg>
+      <div class="chart-foot"><span class="muted" id="chart-hint"></span><div class="legend" id="chart-legend"></div></div>
+    </div>
+    <div class="card side">
+      <div class="card-h"><h2>Структура выручки</h2><span class="muted">на 100 ₽</span></div>
+      <div id="waterfall"></div>
+    </div>
+  </section>
+
+  <section class="row r2">
+    <div class="card grow">
+      <div class="card-h">
+        <h2>Юнит-экономика</h2>
+        <div class="seg sm" id="group">
+          <button type="button" id="g-pm" data-g="pm" class="on">Товар × площадка</button>
+          <button type="button" id="g-p" data-g="p">Товары</button>
+          <button type="button" id="g-m" data-g="m">Площадки</button>
+        </div>
+      </div>
+      <div class="scroll"><table class="t stack" id="pnl"></table></div>
+      <div class="more" id="pnl-more"></div>
+    </div>
+    <div class="card side">
+      <div class="card-h"><h2>Остатки</h2><span class="muted" id="stock-date"></span><button class="btn" id="add-product" type="button" title="Справочник товаров: добавить, изменить, удалить">Каталог</button></div>
+      <div id="stock"></div>
+      <div class="more" id="stock-more"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="seg sm" id="tabs">
+        <button type="button" id="tab-b-sales" data-tab="sales" class="on">Продажи</button>
+        <button type="button" id="tab-b-purchases" data-tab="purchases">Поступления</button>
+      </div>
+      <button class="btn" id="import" type="button" title="Имитация ответов API Ozon и Wildberries">⇣ Загрузить из API</button>
+      <button class="btn primary" id="add" type="button">+ Добавить продажу</button>
+    </div>
+    <div class="scroll"><table class="t stack" id="ops"></table></div>
+    <div class="more" id="more"></div>
+  </section>
+
+  <details class="gloss">
+    <summary>Как считаются показатели</summary>
+    <dl>
+      <dt>Маржа (маржинальная прибыль)</dt><dd>Выручка − себестоимость − расходы маркетплейса (комиссия, логистика, реклама). Налоги и постоянные расходы не учитываются.</dd>
+      <dt>Маржинальность</dt><dd>Маржа / выручка, в процентах.</dd>
+      <dt>ROI</dt><dd>Маржа / себестоимость проданного: сколько заработал каждый рубль, вложенный в товар.</dd>
+      <dt>ДРР</dt><dd>Доля рекламных расходов: реклама / выручка.</dd>
+      <dt>Расходы МП</dt><dd>Расходы маркетплейса по продажам: комиссия, логистика, реклама.</dd>
+      <dt>Себестоимость (FIFO)</dt><dd>Проданные единицы списываются из самых ранних партий по их цене закупки. Считается по всей истории; фильтр периода отбирает только продажи.</dd>
+      <dt>Остатки (товарный запас)</dt><dd>Непроданные остатки партий по цене закупки на конец периода.</dd>
+    </dl>
+  </details>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-in" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <button class="btn icon x" id="drawer-x" type="button" aria-label="Закрыть">✕</button>
+    <div id="drawer-body"></div>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/static/app.js?v=16"></script>
+</body>
+</html>

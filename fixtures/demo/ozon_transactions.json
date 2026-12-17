@@ -1,0 +1,207 @@
+{
+  "result": {
+    "operations": [
+      {
+        "operation_id": 31790022101,
+        "operation_type": "OperationAgentDeliveredToCustomer",
+        "operation_date": "2026-12-08 00:00:00",
+        "operation_type_name": "Доставка покупателю",
+        "delivery_charge": 0,
+        "return_delivery_charge": 0,
+        "accruals_for_sale": 56970.0,
+        "sale_commission": -10824.3,
+        "amount": 44915.7,
+        "type": "orders",
+        "posting": {
+          "delivery_schema": "FBO",
+          "order_date": "2026-12-08 10:24:11",
+          "posting_number": "0151420011-0101-1",
+          "warehouse_id": 15431806189000
+        },
+        "items": [
+          {
+            "name": "Робот-пылесос",
+            "sku": 1460002055
+          },
+          {
+            "name": "Робот-пылесос",
+            "sku": 1460002055
+          },
+          {
+            "name": "Робот-пылесос",
+            "sku": 1460002055
+          }
+        ],
+        "services": [
+          {
+            "name": "MarketplaceServiceItemDirectFlowLogistic",
+            "price": -1050.0
+          },
+          {
+            "name": "MarketplaceServiceItemDelivToCustomer",
+            "price": -180.0
+          }
+        ]
+      },
+      {
+        "operation_id": 31790022118,
+        "operation_type": "OperationAgentDeliveredToCustomer",
+        "operation_date": "2026-12-08 00:00:00",
+        "operation_type_name": "Доставка покупателю",
+        "delivery_charge": 0,
+        "return_delivery_charge": 0,
+        "accruals_for_sale": 35880.0,
+        "sale_commission": -6817.2,
+        "amount": 28342.8,
+        "type": "orders",
+        "posting": {
+          "delivery_schema": "FBO",
+          "order_date": "2026-12-08 10:24:11",
+          "posting_number": "0151420011-0102-1",
+          "warehouse_id": 15431806189000
+        },
+        "items": [
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          },
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          }
+        ],
+        "services": [
+          {
+            "name": "MarketplaceServiceItemDirectFlowLogistic",
+            "price": -540.0
+          },
+          {
+            "name": "MarketplaceServiceItemDelivToCustomer",
+            "price": -180.0
+          }
+        ]
+      },
+      {
+        "operation_id": 31790022145,
+        "operation_type": "MarketplaceMarketingActionCostOperation",
+        "operation_date": "2026-12-08 00:00:00",
+        "operation_type_name": "Услуги продвижения товаров",
+        "delivery_charge": 0,
+        "return_delivery_charge": 0,
+        "accruals_for_sale": 0,
+        "sale_commission": 0,
+        "amount": -4320.0,
+        "type": "other",
+        "posting": {
+          "delivery_schema": "",
+          "order_date": "",
+          "posting_number": "",
+          "warehouse_id": 0
+        },
+        "items": [],
+        "services": []
+      },
+      {
+        "operation_id": 31790022190,
+        "operation_type": "ClientReturnAgentOperation",
+        "operation_date": "2026-12-09 00:00:00",
+        "operation_type_name": "Получение возврата от покупателя",
+        "delivery_charge": 0,
+        "return_delivery_charge": 0,
+        "accruals_for_sale": 0,
+        "sale_commission": 0,
+        "amount": 0,
+        "type": "returns",
+        "posting": {
+          "delivery_schema": "FBO",
+          "order_date": "",
+          "posting_number": "0151420003-0044-1",
+          "warehouse_id": 0
+        },
+        "items": [
+          {
+            "name": "Наушники беспроводные",
+            "sku": 1460002466
+          }
+        ],
+        "services": []
+      },
+      {
+        "operation_id": 31790022217,
+        "operation_type": "OperationAgentDeliveredToCustomer",
+        "operation_date": "2026-12-09 00:00:00",
+        "operation_type_name": "Доставка покупателю",
+        "delivery_charge": 0,
+        "return_delivery_charge": 0,
+        "accruals_for_sale": 3180.0,
+        "sale_commission": -604.2,
+        "amount": 2465.8,
+        "type": "orders",
+        "posting": {
+          "delivery_schema": "FBO",
+          "order_date": "2026-12-09 10:24:11",
+          "posting_number": "0151420077-0002-1",
+          "warehouse_id": 15431806189000
+        },
+        "items": [
+          {
+            "name": "Товар не из справочника",
+            "sku": 1469999999
+          },
+          {
+            "name": "Товар не из справочника",
+            "sku": 1469999999
+          }
+        ],
+        "services": [
+          {
+            "name": "MarketplaceServiceItemDirectFlowLogistic",
+            "price": -110.0
+          }
+        ]
+      }
+    ],
+    "page_count": 1,
+    "row_count": 5
+  }
+}
